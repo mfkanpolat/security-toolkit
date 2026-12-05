@@ -2,14 +2,17 @@ import base64
 
 
 def encode(text):
-    data = text.encode("utf-8")          # metni byte'lara çevir
-    encoded = base64.b64encode(data)     # byte'ları Base64'e çevir
-    return encoded.decode("ascii")       # sonucu tekrar metne çevir
+    """Encode a UTF-8 string to Base64."""
+    data = text.encode("utf-8")
+    encoded = base64.b64encode(data)
+    # Base64 output only contains ASCII characters
+    return encoded.decode("ascii")
 
 
 def decode(text):
-    data = base64.b64decode(text)        # Base64'ü çöz, byte'ları al
-    return data.decode("utf-8")          # byte'ları metne çevir
+    """Decode a Base64 string back to UTF-8 text."""
+    data = base64.b64decode(text)
+    return data.decode("utf-8")
 
 
 if __name__ == "__main__":
