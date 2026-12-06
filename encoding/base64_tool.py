@@ -1,4 +1,5 @@
 import base64
+import binascii
 
 
 def encode(text):
@@ -11,7 +12,7 @@ def encode(text):
 
 def decode(text):
     """Decode a Base64 string back to UTF-8 text."""
-    data = base64.b64decode(text)
+    data = base64.b64decode(text, validate=True)
     return data.decode("utf-8")
 
 
@@ -22,6 +23,9 @@ if __name__ == "__main__":
     if choice == "e":
         print(encode(text))
     elif choice == "d":
-        print(decode(text))
+        try:
+            print(decode(text))
+        except (binascii.Error, UnicodeDecodeError):
+            print("Invalid Base64 input")
     else:
         print("Invalid choice")
